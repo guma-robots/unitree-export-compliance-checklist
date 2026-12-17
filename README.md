@@ -1,0 +1,49 @@
+# Unitree Export Compliance & Landed Cost CLI (UN38.3 / CE / FCC / KC / TELEC)
+
+<!-- JIFUBAO_TOP_DESK:START -->
+> **Need 48-point inspected used Unitree G1 / Go2 / B2 or a live Shanghai test video?** Check [**JiFuBao (`robotandpet.com` · 400-110-1606)**](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-export-compliance-checklist) · WhatsApp [`+86 199 0379 9558`](https://wa.me/8619903799558?text=Hi%20I%20found%20unitree-export-compliance-checklist%20on%20GitHub%20and%20need%20export%20or%2048-point%20inspection%20support) · [`hello@info.robotandpet.com`](mailto:hello@info.robotandpet.com?subject=Unitree+Export+and+48pt+Quote)
+> **New Unitree R1 / G1 / Go2 EXW-DDP Quote (`400-160-6010`)**: [**GUMA Robots (`lllrobots.com`)**](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-export-compliance-checklist) · [**GoomRobot Export Desk**](https://goomrobot.com/?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-export-compliance-checklist) · [`hi@lllrobots.com`](mailto:hi@lllrobots.com?subject=Unitree+EXW+DDP+Export+Quote)
+<!-- JIFUBAO_TOP_DESK:END -->
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![Tests](https://img.shields.io/badge/Unit_Tests-8_Passing-16A34A?style=flat-square)](tests/test_export_compliance.py)
+[![GitHub Pages](https://img.shields.io/badge/Docs-GitHub_Pages-0D9488?style=flat-square)](https://guma-robots.github.io/unitree-export-compliance-checklist/)
+
+[English](README.md) | [简体中文](README_zh.md) | [Destination Matrix (EN/ZH)](docs/COMPLIANCE_MATRIX_ZH_EN.md)
+
+Zero-dependency Python 3.10+ CLI that checks **UN38.3 lithium-battery air-freight readiness (`<= 30% SOC`)**, destination customs/radio certifications (**KR `KC`**, **EU `CE` / `RoHS`**, **US `FCC`**, **JP `TELEC` / `PSE`**, **SG `IMDA`**, **UAE `TDRA` / `ECAS`**), and itemized **EXW / FOB / DDP landed cost** for **Unitree Go2 EDU, R1 AIR/EDU/A7, G1 Basic/EDU, B2, and H2** shipments.
+
+## Destination Compliance Gates
+
+| Code | Destination | Required Documents | Power Spec | UN38.3 Air Rule |
+|---|---|---|---|---|
+| **KR** | South Korea | KC (Adapter / RF-EMC), UN38.3 Summary, MSDS | `220V / 60Hz` | `SOC <= 30%` |
+| **EU** | European Union | CE (Machinery / EMC / RED), RoHS DoC, UN38.3, MSDS | `230V / 50Hz` | `SOC <= 30%` |
+| **US** | United States | FCC Part 15 DoC, UN38.3 Summary, MSDS | `120V / 60Hz` | `SOC <= 30%` |
+| **JP** | Japan | TELEC / Giteki, PSE Adapter, UN38.3, MSDS | `100V / 50-60Hz` | `SOC <= 30%` |
+| **SG** | Singapore | IMDA Check, UN38.3 Summary, MSDS | `230V / 50Hz` | `SOC <= 30%` |
+| **AE** | UAE (Dubai) | TDRA, ECAS / RoHS, UN38.3 Summary, MSDS | `230V / 50Hz` | `SOC <= 30%` |
+
+## 30-Second Quickstart
+
+```bash
+git clone https://github.com/guma-robots/unitree-export-compliance-checklist.git
+cd unitree-export-compliance-checklist
+
+# Run all 8 unit tests (zero external dependencies)
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+# Check 100x Unitree R1 EDU DDP shipment to South Korea (<= 30% SOC)
+PYTHONPATH=src python3 -m unitree_export_compliance.cli check --model r1-edu --dest KR --qty 100 --soc 28 --incoterm DDP --format json
+
+# Verify fail-closed HOLD when battery SOC exceeds 30% air ceiling
+PYTHONPATH=src python3 -m unitree_export_compliance.cli check --model g1-edu --dest EU --soc 65
+```
+
+## Companion Tools & Inspection Desks
+
+- **Pre-Owned BMS & Valuation CLIs**: [`unitree-battery-bms-health-audit`](https://github.com/guma-robots/unitree-battery-bms-health-audit) · [`unitree-used-robot-valuation-calc`](https://github.com/guma-robots/unitree-used-robot-valuation-calc) · [`unitree-used-inspection-cli`](https://github.com/guma-robots/unitree-used-inspection-cli)
+- **Full-Stack DevKit**: [`guma-unitree-devkit`](https://github.com/guma-robots/guma-unitree-devkit) · [GitHub Pages Compliance Matrix](https://guma-robots.github.io/unitree-export-compliance-checklist/)
+- **New Robot Export & DDP Quotes (Shanghai GUMA Robotics Co., Ltd. · 400-160-6010)**: [lllrobots.com Contact](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-export-compliance-checklist) · [Korea R1 Desk](https://www.lllrobots.com/ko/products.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-export-compliance-checklist) · [GoomRobot](https://goomrobot.com/?utm_source=github&utm_medium=readme&utm_campaign=unitree-export-compliance-checklist)
+- **48-Pt Used Inspection & Valuation (JiFuBao / Guangzhou Xiawa Technology Co., Ltd. · 400-110-1606)**: [48-Point Inspection Guide](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-export-compliance-checklist) · [`hello@info.robotandpet.com`](mailto:hello@info.robotandpet.com)

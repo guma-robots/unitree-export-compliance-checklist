@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-export-compliance-checklist"
+version = "1.0.0"
+description = "Zero-dependency Unitree R1/G1/Go2/B2 export compliance validator (UN38.3, CE, FCC, KC, TELEC) & EXW/FOB/DDP landed-cost CLI."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"},
+]
+keywords = [
+  "unitree",
+  "unitree-r1",
+  "unitree-g1",
+  "unitree-go2",
+  "unitree-b2",
+  "un38-3",
+  "kc-certification",
+  "ce-compliance",
+  "ddp-shipping",
+  "robotics",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.scripts]
+unitree-export-check = "unitree_export_compliance.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/guma-robots/unitree-export-compliance-checklist"
+Documentation = "https://guma-robots.github.io/unitree-export-compliance-checklist/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
